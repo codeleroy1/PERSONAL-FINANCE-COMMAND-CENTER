@@ -1,0 +1,49 @@
+{
+  "_comment": "MOCK DATA — invented persona 'Alex Morgan'. Not real. This is the canonical ledger shape the pipeline produces after ingest + reconcile.",
+  "meta": {
+    "name": "Alex Morgan",
+    "month": "2026-07",
+    "generated": "2026-07-01",
+    "sources_active": ["ynab", "truthifi", "statement", "screenshot"],
+    "pay_rule": "semi-monthly: 6th & 21st; weekend -> Friday before; Monday -> Friday/Saturday before"
+  },
+  "accounts": [
+    { "id": "chk", "name": "Everyday Checking (••1234)", "type": "checking", "balance": 2412.55 },
+    { "id": "sav", "name": "Savings (••5678)", "type": "savings", "balance": 0.00 },
+    { "id": "apex", "name": "Apex Platinum (••7250)", "type": "credit", "balance": -5203.11, "limit": 6000, "apr": 28.99, "due_day": 13, "min_payment": 150 },
+    { "id": "cobalt", "name": "Cobalt Flex (••9971)", "type": "credit", "balance": -3110.00, "limit": 3300, "apr": 27.24, "due_day": 6, "min_payment": 105 },
+    { "id": "meridian", "name": "Meridian CU (••4762)", "type": "credit", "balance": -1850.40, "limit": 2000, "apr": 8.99, "due_day": 27, "min_payment": 68 },
+    { "id": "zephyr", "name": "Zephyr 0% (••0708)", "type": "credit", "balance": -2385.00, "limit": 2300, "apr": 0.0, "promo_apr_until": "2027-01-07", "due_day": 4, "min_payment": 40 }
+  ],
+  "transactions_sample": [
+    { "date": "2026-06-30", "payee": "Corner Market", "amount": -42.18, "category": "Groceries", "account_id": "chk", "source": "ynab", "status": "cleared" },
+    { "date": "2026-06-29", "payee": "RideCo", "amount": -23.40, "category": "Ride Shares", "account_id": "apex", "source": "ynab", "status": "cleared" },
+    { "date": "2026-06-28", "payee": "Dine Downtown", "amount": -61.75, "category": "Eating Out", "account_id": "cobalt", "source": "ynab", "status": "cleared" },
+    { "date": "2026-06-19", "payee": "Employer Payroll", "amount": 3467.04, "category": "Income", "account_id": "chk", "source": "ynab", "status": "cleared" }
+  ],
+  "pending": [
+    { "_note": "Seen (card app / receipts) but still UNCLEARED in YNAB — not yet in the balances above. Retained across refreshes; match & drop when it posts.",
+      "date": "2026-07-01", "payee": "RideCo", "amount": -23.40, "account_id": "apex", "expected_post": "2026-07-02" },
+    { "date": "2026-06-30", "payee": "Dine Downtown", "amount": -61.75, "account_id": "cobalt", "expected_post": "2026-07-02" },
+    { "date": "2026-07-01", "payee": "Streamflix", "amount": -15.99, "account_id": "cobalt", "expected_post": "2026-07-03" }
+  ],
+  "targets_sample": [
+    { "category": "Eating Out", "amount": 400, "period": "2026-07" },
+    { "category": "Ride Shares", "amount": 150, "period": "2026-07" }
+  ],
+  "drift_flags": [
+    { "account_id": "apex", "fact": "balance", "budgeting_app": 5203.11, "aggregator": 5190.44, "delta": 12.67, "resolution": "used budgeting app; likely pending" }
+  ],
+  "derived": {
+    "as_of": "2026-07-01T09:00:00",
+    "total_debt_reported": 12548.51,
+    "pending_in_flight": 101.14,
+    "total_debt_projected": 12649.65,
+    "checking_reported": 2412.55,
+    "checking_projected": 2311.41,
+    "overall_utilization": 0.923,
+    "over_limit": ["zephyr"],
+    "avalanche_order": ["apex", "cobalt", "meridian", "zephyr"],
+    "pay_dates_this_month": ["2026-07-03", "2026-07-21"]
+  }
+}

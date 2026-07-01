@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alex Morgan — July 2026 Finance Command Center (MOCK)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1a1a1a; padding: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #888; text-transform: uppercase; margin: 1.75rem 0 0.7rem; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .metric { background: #f6f5f1; border-radius: 10px; padding: 0.75rem 1rem; }
+  .metric.bordered { background: #fff; border: 0.5px solid #e3e1d9; }
+  .lbl { font-size: 11px; color: #888; margin-bottom: 3px; }
+  .val { font-size: 18px; font-weight: 700; }
+  .val.red { color: #C0392B; } .val.green { color: #27AE60; } .val.amber { color: #D68910; } .val.purple { color: #6C3483; }
+  .sub-val { font-size: 11px; color: #888; margin-top: 3px; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .p-card { border-radius: 10px; padding: 0.75rem; border: 1px solid; }
+  .p1 { border-color: #E74C3C; background: #FDEDEC; } .p2 { border-color: #E67E22; background: #FEF9E7; }
+  .p3 { border-color: #ccc; background: #f6f5f1; } .p4 { border-color: #8E44AD; background: #F5EEF8; }
+  .p-rank { font-size: 10px; font-weight: 700; margin-bottom: 4px; }
+  .p1 .p-rank { color: #C0392B; } .p2 .p-rank { color: #D68910; } .p3 .p-rank { color: #888; } .p4 .p-rank { color: #6C3483; }
+  .p-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+  .p-bal { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+  .p1 .p-bal { color: #C0392B; } .p2 .p-bal { color: #D68910; } .p3 .p-bal { color: #888; } .p4 .p-bal { color: #6C3483; }
+  .p-sub { font-size: 11px; color: #888; margin-bottom: 5px; line-height:1.4; }
+  .p-action { font-size: 11px; font-weight: 600; }
+  .p1 .p-action { color: #C0392B; } .p2 .p-action { color: #D68910; } .p3 .p-action { color: #888; } .p4 .p-action { color: #6C3483; }
+  .check-wrap { background: #fff; border: 0.5px solid #e3e1d9; border-radius: 12px; overflow: hidden; }
+  .check-head { padding: 0.85rem 1rem; border-bottom: 0.5px solid #e3e1d9; }
+  .ch-title { font-size: 13px; font-weight: 700; }
+  .ch-sub { font-size: 11px; color: #888; margin-top: 1px; }
+  .ch-amount { font-size: 22px; font-weight: 700; color: #27AE60; margin-top: 3px; }
+  .ch-amount.blue { color: #1A5276; }
+  .ch-note { font-size: 11px; color: #888; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td { padding: 6px 10px; border-bottom: 0.5px solid #ededea; vertical-align: middle; }
+  td.d { font-size: 10px; color: #aaa; width: 22px; padding-right: 2px; }
+  td.a { text-align: right; font-weight: 600; white-space: nowrap; }
+  td.a.done { color: #27AE60; } td.a.cc { color: #C0392B; } td.a.hi { color: #D68910; }
+  tr:last-child td { border-bottom: none; }
+  .grp td { font-size: 10px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; padding: 8px 10px 2px; border-bottom: none; background: #f6f5f1; }
+  .sub td { font-weight: 600; font-size: 11px; color: #888; background: #f6f5f1; border-top: 0.5px solid #ddd !important; border-bottom: 0.5px solid #ededea !important; }
+  .res td { font-weight: 700; font-size: 14px; border-bottom: none !important; padding: 9px 10px; }
+  .badge { display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: middle; }
+  .b-done { background: #EAF7EE; color: #27AE60; } .b-auto { background: #EAF7EE; color: #1E8449; }
+  .b-man { background: #FEF9E7; color: #D68910; } .b-urg { background: #FDEDEC; color: #C0392B; }
+  .b-cc { background: #EBF5FB; color: #1A5276; } .b-debt { background: #F5EEF8; color: #6C3483; }
+  .alert { border-left: 3px solid #E74C3C; border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin-top: 0.75rem; background: #FDEDEC; font-size: 12px; color: #7B241C; line-height: 1.6; }
+  .warn { border-left: 3px solid #E67E22; border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin-top: 0.6rem; background: #FEF9E7; font-size: 12px; color: #784212; line-height: 1.6; }
+  .info { border-left: 3px solid #8E44AD; border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin-top: 0.6rem; background: #F5EEF8; font-size: 12px; color: #512E5F; line-height: 1.6; }
+  .good { border-left: 3px solid #27AE60; border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin-top: 0.6rem; background: #EAFAF1; font-size: 12px; color: #1E8449; line-height: 1.6; }
+  .divider { border: none; border-top: 0.5px solid #e3e1d9; margin: 1.75rem 0; }
+  .action { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 0.5px solid #ededea; }
+  .action:last-child { border-bottom: none; }
+  .chk { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #ccc; flex-shrink: 0; margin-top: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .chk:hover { border-color: #27AE60; background: #EAFAF1; }
+  .chk.done { background: #27AE60; border-color: #27AE60; }
+  .chk.done::after { content: '\2713'; color: white; font-size: 11px; font-weight: 700; }
+  .ab { flex: 1; }
+  .at { font-size: 13px; font-weight: 500; margin-bottom: 2px; line-height: 1.4; }
+  .at.x { text-decoration: line-through; color: #aaa; }
+  .ad { font-size: 11px; color: #888; line-height: 1.5; }
+  .strategy-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .strategy-card { background: #fff; border: 0.5px solid #e3e1d9; border-radius: 12px; padding: 1rem; }
+  .sc-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .sc-sub { font-size: 11px; color: #888; margin-bottom: 10px; line-height: 1.5; }
+  .option-row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .option-label { font-size: 11px; font-weight: 700; width: 90px; flex-shrink: 0; }
+  .option-desc { font-size: 11px; color: #888; flex: 1; line-height: 1.4; }
+  .timeline-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .tl-dot.p1c { background: #C0392B; } .tl-dot.p2c { background: #D68910; } .tl-dot.p3c { background: #888; } .tl-dot.p4c { background: #6C3483; }
+  .tl-body { flex: 1; }
+  .tl-name { font-size: 12px; font-weight: 600; }
+  .tl-detail { font-size: 11px; color: #888; }
+  .tl-date { font-size: 12px; font-weight: 700; text-align: right; flex-shrink: 0; }
+  .tl-date.red { color: #C0392B; } .tl-date.amber { color: #D68910; } .tl-date.green { color: #27AE60; } .tl-date.purple { color: #6C3483; }
+  .progress-track { background: #f0efe9; border-radius: 3px; height: 5px; margin-top: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .income-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .income-card { background: #f6f5f1; border-radius: 10px; padding: 0.75rem 1rem; }
+  .ic-label { font-size: 11px; color: #888; margin-bottom: 3px; }
+  .ic-val { font-size: 16px; font-weight: 700; }
+  .ic-sub { font-size: 11px; color: #888; margin-top: 3px; }
+  .income-calendar { background: #fff; border: 0.5px solid #e3e1d9; border-radius: 12px; overflow: hidden; }
+  .ic-head { background: #f6f5f1; padding: 0.6rem 1rem; font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.07em; }
+  .ic-row { display: flex; padding: 7px 1rem; border-bottom: 0.5px solid #ededea; font-size: 12px; align-items: center; }
+  .ic-row:last-child { border-bottom: none; }
+  .ic-date { width: 90px; font-weight: 600; }
+  .ic-desc { flex: 1; color: #888; }
+  .ic-amt { font-weight: 700; color: #27AE60; }
+  .ic-amt.gray { color: #888; }
+  .yt { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .yt th { text-align: left; font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.07em; padding: 0 8px 6px; border-bottom: 1px solid #ddd; }
+  .yt th:not(:first-child) { text-align: right; }
+  .yt td { padding: 6px 8px; border-bottom: 0.5px solid #ededea; vertical-align: top; }
+  .yt td:not(:first-child):not(.tl) { text-align: right; }
+  .yt td.tl { text-align: left; }
+  .yt tr:last-child td { border-bottom: none; }
+  .yt .grp-row td { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; padding: 10px 8px 2px; background: #f6f5f1; border-bottom: none; }
+  .yt .total-row td { font-weight: 700; border-top: 1px solid #ddd !important; border-bottom: none !important; font-size: 12px; }
+  .pill { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  .pill-g { background: #EAF7EE; color: #1E8449; } .pill-r { background: #FDEDEC; color: #C0392B; }
+  .pill-a { background: #FEF9E7; color: #D68910; } .pill-b { background: #EBF5FB; color: #1A5276; }
+  h1 { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+  .subtitle { font-size: 12px; color: #888; margin-bottom: 0.5rem; }
+</style>
+<style>
+  /* July enhancements — additive, same design language */
+  .hero { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:1.1rem; }
+  .hero .hcell { background:#fff; border:0.5px solid #e3e1d9; border-radius:12px; padding:0.8rem 1rem; }
+  .hero .hlbl { font-size:10px; text-transform:uppercase; letter-spacing:0.07em; color:#888; margin-bottom:4px; }
+  .hero .hval { font-size:22px; font-weight:800; line-height:1.1; }
+  .hero .hsub { font-size:10px; color:#aaa; margin-top:3px; }
+  .d2 { display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:20px; margin-left:5px; vertical-align:middle; }
+  .d2.bad { background:#FDEDEC; color:#C0392B; } .d2.good { background:#EAF7EE; color:#1E8449; } .d2.flat { background:#f0efe9; color:#888; }
+  .cad-strip { display:flex; gap:8px; overflow-x:auto; padding:2px 0 6px; }
+  .cad-day { flex:0 0 auto; min-width:92px; border:0.5px solid #e3e1d9; border-radius:10px; padding:8px 10px; background:#fff; }
+  .cad-day.pay { background:#EAFAF1; border-color:#27AE60; }
+  .cad-day.due { background:#FDEDEC; border-color:#E74C3C; }
+  .cad-day.wk  { background:#FEF9E7; border-color:#E67E22; }
+  .cad-day.close { background:#F5EEF8; border-color:#8E44AD; }
+  .cd-d { font-weight:700; font-size:12px; } .cd-t { font-size:10px; color:#888; margin-top:3px; line-height:1.3; }
+  .rhythm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+  .rhythm-card { border:0.5px solid #e3e1d9; border-radius:10px; padding:0.7rem 0.9rem; background:#fff; }
+  .rc-freq { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+  .rc-title { font-size:12px; font-weight:700; margin-bottom:3px; }
+  .rc-body { font-size:11px; color:#888; line-height:1.5; }
+  .rule-box { background:#EAF7EE; border:0.5px solid #27AE60; border-radius:10px; padding:0.7rem 1rem; font-size:12px; color:#1E8449; line-height:1.6; margin-bottom:10px; }
+  .rule-box b { color:#14532d; }
+  .track-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:0.5px solid #ededea; }
+  .track-row:last-child { border-bottom:none; }
+  .track-body { flex:1; }
+  .track-title { font-size:12px; font-weight:600; margin-bottom:2px; }
+  .track-detail { font-size:11px; color:#888; line-height:1.45; }
+  .track-status { flex:0 0 auto; }
+  .st { display:inline-block; font-size:9px; font-weight:700; padding:2px 7px; border-radius:20px; white-space:nowrap; }
+  .st-confirm { background:#FDEDEC; color:#C0392B; } .st-track { background:#FEF9E7; color:#D68910; }
+  .st-sched { background:#EBF5FB; color:#1A5276; } .st-done { background:#EAF7EE; color:#1E8449; } .st-watch { background:#F5EEF8; color:#6C3483; }
+  .commit { border-left:3px solid #1A5276; background:#EBF5FB; border-radius:0 8px 8px 0; padding:0.7rem 1rem; font-size:12px; color:#1A5276; line-height:1.6; margin-top:0.6rem; }
+</style>
+
+</head><body>
+
+<div style="background:#F5EEF8;border:0.5px solid #8E44AD;border-radius:10px;padding:0.6rem 1rem;font-size:11px;color:#512E5F;margin-bottom:1rem">
+  🧪 <b>MOCK DATA</b> — persona "Alex Morgan" is invented for this portfolio demo. Sources shown (YNAB + Truthifi + statement + screenshot) are illustrative of the pipeline, not a real account.
+</div>
+
+<h1>💰 Alex Morgan — July 2026 Finance Command Center</h1>
+<div class="subtitle">Point‑in‑time snapshot · regenerate each payday or ad‑hoc · sources: YNAB + Truthifi + statement (ZIP‑PDF) + screenshot · semi‑monthly pay (6th &amp; 21st) · <b>as of Jul 1, 2026, 9:00 AM</b></div>
+
+<div class="hero">
+  <div class="hcell"><div class="hlbl">Total debt</div><div class="hval red">$12,549</div><div class="hsub">vs June $11,730 <span class="d2 bad">▲ $819</span></div></div>
+  <div class="hcell"><div class="hlbl">July target debt</div><div class="hval green">~$9,549</div><div class="hsub">−$3,000 this month <span class="d2 good">▼ turn the tide</span></div></div>
+  <div class="hcell"><div class="hlbl">Overall utilization</div><div class="hval red">92%</div><div class="hsub">vs June ~86% <span class="d2 bad">▲ 6pts</span> → target ~72%</div></div>
+  <div class="hcell"><div class="hlbl">July income (2 checks)</div><div class="hval">$6,934</div><div class="hsub">Jul 3 + Jul 21 · $3,467.04 ea</div></div>
+</div>
+
+<div class="section-label">① Current state — July 1, 2026</div>
+<div class="grid4">
+  <div class="metric"><div class="lbl">Checking</div><div class="val amber">$2,412.55</div><div class="sub-val">Before July rent clears</div></div>
+  <div class="metric"><div class="lbl">Savings</div><div class="val red">$0.00 <span class="d2 bad">▼</span></div><div class="sub-val">Rebuild $250 this month</div></div>
+  <div class="metric"><div class="lbl">Total CC debt</div><div class="val red">$12,549 <span class="d2 bad">▲</span></div><div class="sub-val">4 cards · grew MoM</div></div>
+  <div class="metric"><div class="lbl">Monthly interest burn</div><div class="val red">$204/mo</div><div class="sub-val">~$2,448/yr to interest alone</div></div>
+</div>
+
+<div class="warn">Reconciliation note: the aggregator (Truthifi) and budgeting app (YNAB) disagreed on the Apex card by $12.67 — used YNAB (closer to live); flagged as pending. Statement supplied APR + due date + minimum.</div>
+
+<div class="info"><b>⏳ Pending — not yet reflected in balances.</b> 3 charges seen (card app / receipts) but still <b>uncleared in YNAB</b>, so the balances above don't include them yet: RideCo $23.40, Dine Downtown $61.75, Streamflix $15.99 → <b>~$101 in flight</b>. <b>Projected</b> figures below already subtract these; <b>reported</b> figures don't. When they clear, match (don't duplicate) them so the numbers converge.</div>
+<div class="grid4" style="margin-bottom:0.5rem">
+  <div class="metric bordered"><div class="lbl">Checking — reported</div><div class="val">$2,412.55</div><div class="sub-val">as your bank shows it now</div></div>
+  <div class="metric bordered"><div class="lbl">Checking — projected</div><div class="val amber">~$2,311</div><div class="sub-val">after ~$101 pending clears</div></div>
+  <div class="metric bordered"><div class="lbl">Total debt — reported</div><div class="val red">$12,549</div><div class="sub-val">statement/app balances</div></div>
+  <div class="metric bordered"><div class="lbl">Total debt — projected</div><div class="val red">~$12,650</div><div class="sub-val">once pending posts to cards</div></div>
+</div>
+
+<div class="section-label">② Debt priority</div>
+<div class="p-grid">
+  <div class="p-card p1"><div class="p-rank">Priority 1 — attack now</div><div class="p-name">Apex Platinum (••7250)</div><div class="p-bal">$5,203.11</div><div class="p-sub">28.99% APR · 87% util ($6k limit) · due Jul 13<br>$126/mo in interest</div><div class="p-action">Every extra dollar here first</div></div>
+  <div class="p-card p2"><div class="p-rank">Priority 2 — cascade target</div><div class="p-name">Cobalt Flex (••9971)</div><div class="p-bal">$3,110.00</div><div class="p-sub">27.24% APR · 94% util · due Jul 6<br>$71/mo in interest</div><div class="p-action">Freed cash cascades here</div></div>
+  <div class="p-card p3"><div class="p-rank">Priority 3 — minimum only</div><div class="p-name">Meridian CU (••4762)</div><div class="p-bal">$1,850.40</div><div class="p-sub">8.99% APR · lowest rate · due Jul 27<br>$14/mo in interest</div><div class="p-action">$68 min · keep autopay set</div></div>
+  <div class="p-card p4"><div class="p-rank">Priority 4 — cure, then ignore</div><div class="p-name">Zephyr 0% (••0708)</div><div class="p-bal">$2,385.00</div><div class="p-sub">0% until Jan 7, 2027 · OVER limit by $85<br>$0/mo interest right now</div><div class="p-action">Cure under $2,300, then $40 min</div></div>
+</div>
+
+<div class="section-label">③ Anticipated statement balances</div>
+<div class="grid4">
+  <div class="metric bordered"><div class="lbl">Zephyr 0% · due Jul 4</div><div class="val red">~$2,285</div><div class="sub-val">$0 interest (0%) · Min $40 + $85 over‑limit cure</div></div>
+  <div class="metric bordered"><div class="lbl">Cobalt Flex · due Jul 6</div><div class="val amber">~$3,040</div><div class="sub-val">+$71 interest · Min ~$105 · most subs land here</div></div>
+  <div class="metric bordered"><div class="lbl">Apex Platinum · due Jul 13</div><div class="val red">$5,203 → ~$2,203</div><div class="sub-val">+$126 interest · Min ~$150 · −$3,000 this month</div></div>
+  <div class="metric bordered"><div class="lbl">Meridian CU · due Jul 27</div><div class="val">~$1,790</div><div class="sub-val">+$14 interest · Min ~$68</div></div>
+</div>
+
+<div class="section-label">④ July — check by check <span style="font-size:10px;color:#888;font-weight:700">2 PAYCHECKS · 6th &amp; 21st</span></div>
+<div class="grid2">
+  <div class="check-wrap">
+    <div class="check-head">
+      <div class="ch-title">Check 1 — Fri Jul 3</div>
+      <div class="ch-sub">6th = Monday → Friday before · days 3–20</div>
+      <div class="ch-amount blue">$1,000 → Apex</div>
+      <div class="ch-note">Starts ~$5,880 (paycheck $3,467 + $2,413 cash)</div>
+    </div>
+    <table><tbody>
+      <tr class="grp"><td colspan="3">Out of checking</td></tr>
+      <tr><td class="d">3</td><td>Rent</td><td class="a">$1,850</td></tr>
+      <tr><td class="d">5</td><td>Student loan <span class="badge b-auto">Auto</span></td><td class="a">$164.43</td></tr>
+      <tr><td class="d">13</td><td>Internet + Phone <span class="badge b-auto">Auto</span></td><td class="a">$130.00</td></tr>
+      <tr><td class="d">4</td><td>Zephyr cure ($40 min + $85 over‑limit) <span class="badge b-urg">Urgent</span></td><td class="a">$125</td></tr>
+      <tr><td class="d">6</td><td>Cobalt min</td><td class="a">$105</td></tr>
+      <tr><td class="d">13</td><td>Apex min</td><td class="a">$150</td></tr>
+      <tr><td class="d"></td><td>Living — first half</td><td class="a">$645</td></tr>
+      <tr class="grp"><td colspan="3">Move + debt</td></tr>
+      <tr><td class="d">3</td><td>Savings ($150 goal + $100 buffer)</td><td class="a">$250</td></tr>
+      <tr><td class="d">3</td><td>Extra → Apex Platinum <span class="badge b-debt">P1</span></td><td class="a">$1,000</td></tr>
+      <tr class="sub"><td colspan="2">Carry into Check 2</td><td class="a">~$1,461</td></tr>
+    </tbody></table>
+  </div>
+  <div class="check-wrap">
+    <div class="check-head">
+      <div class="ch-title">Check 2 — Tue Jul 21</div>
+      <div class="ch-sub">21st is a weekday · days 21–5 · debt attack</div>
+      <div class="ch-amount blue">$2,000 → Apex</div>
+      <div class="ch-note">+ ~$1,461 carry = ~$4,928 to work with</div>
+    </div>
+    <table><tbody>
+      <tr class="grp"><td colspan="3">Auto / pay from checking</td></tr>
+      <tr><td class="d">~13</td><td>Electric</td><td class="a">$80.00</td></tr>
+      <tr><td class="d">~20</td><td>Storage <span class="badge b-man">Manual</span></td><td class="a">$114.00</td></tr>
+      <tr><td class="d">27</td><td>Meridian min <span class="badge b-man">Manual</span></td><td class="a">$68.00</td></tr>
+      <tr class="grp"><td colspan="3">On cards (not checking)</td></tr>
+      <tr><td class="d">19–26</td><td>Streaming / apps / tools <span class="badge b-cc">→ Cobalt</span></td><td class="a cc">~$210</td></tr>
+      <tr class="grp"><td colspan="3">Living + buffer + debt</td></tr>
+      <tr><td class="d"></td><td>Living — second half</td><td class="a">$644</td></tr>
+      <tr><td class="d"></td><td>Keep buffer in checking <span class="badge b-auto">Hold</span></td><td class="a">$600</td></tr>
+      <tr><td class="d">21</td><td>Extra → Apex Platinum <span class="badge b-debt">P1</span></td><td class="a">$2,000</td></tr>
+      <tr class="res"><td colspan="2" style="color:#1A5276">Apex after payment</td><td class="a" style="color:#1A5276">~$2,203</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<div class="grid4" style="margin-top:1rem">
+  <div class="metric"><div class="lbl">Total July income</div><div class="val green">$6,934</div></div>
+  <div class="metric"><div class="lbl">To debt paydown</div><div class="val purple">~$3,000</div></div>
+  <div class="metric"><div class="lbl">Apex: 87% → ~37% util</div><div class="val amber">~$2,203</div></div>
+  <div class="metric"><div class="lbl">Overall util: 92% → ~72%</div><div class="val amber">First drop in months</div></div>
+</div>
+
+<div class="alert">Zephyr 0% (••0708) is $85 OVER its $2,300 limit. Cure it on Check 1 — $40 minimum plus ~$85 to get under. A missed minimum here can trip a penalty APR and void the 0% promo. Most time‑sensitive move this month (due Jul 4).</div>
+<div class="good">If living holds to the ~$1,290 caps and the $3,000 lands, Alex ends July with debt DOWN for the first time in months, Zephyr back under limit, $250 rebuilt in savings, and utilization 92% → ~72%.</div>
+
+<hr class="divider">
+<div class="section-label">⑤ Income summary</div>
+<div class="rule-box"><b>Pay rule:</b> paid the <b>6th &amp; 21st</b> every month. If the date is a <b>weekend → the Friday before</b>. If it's a <b>Monday → the Friday (or Saturday) before</b>. → <b>July: Fri Jul 3</b> (6th = Monday) <b>+ Tue Jul 21</b> (weekday). 24 checks/yr — no 3‑paycheck months.</div>
+<div class="income-grid" style="margin-bottom:1rem">
+  <div class="income-card"><div class="ic-label">Net per paycheck</div><div class="ic-val green">$3,467.04</div><div class="ic-sub">Employer · semi‑monthly</div></div>
+  <div class="income-card"><div class="ic-label">Monthly net (2 checks)</div><div class="ic-val green">$6,934.08</div><div class="ic-sub">Every month — steady</div></div>
+  <div class="income-card"><div class="ic-label">Annual net</div><div class="ic-val">~$83,209</div><div class="ic-sub">24 paychecks/yr</div></div>
+  <div class="income-card"><div class="ic-label">Side income</div><div class="ic-val purple">variable</div><div class="ic-sub">Route 100% to debt</div></div>
+  <div class="income-card"><div class="ic-label">Bonus watch</div><div class="ic-val amber">TBD</div><div class="ic-sub">If it lands, all to debt</div></div>
+  <div class="income-card"><div class="ic-label">YTD paychecks</div><div class="ic-val">13 checks</div><div class="ic-sub">Jan–Jun 2026</div></div>
+</div>
+<div class="income-calendar">
+  <div class="ic-head">2026 paycheck calendar — 6th &amp; 21st (shifted for weekends/Mondays)</div>
+  <div class="ic-row"><span class="ic-date">Jun 5 ✓</span><span class="ic-desc">6th = Sat → Fri Jun 5</span><span class="ic-amt">$3,467.04</span></div>
+  <div class="ic-row"><span class="ic-date">Jun 19 ✓</span><span class="ic-desc">21st = Sun → Fri Jun 19</span><span class="ic-amt">$3,467.04</span></div>
+  <div class="ic-row" style="background:#f6f5f1"><span class="ic-date" style="color:#27AE60">Jul 3 →</span><span class="ic-desc">6th = Mon → Fri Jul 3 (Check 1)</span><span class="ic-amt">$3,467.04</span></div>
+  <div class="ic-row" style="background:#f6f5f1"><span class="ic-date" style="color:#27AE60">Jul 21 →</span><span class="ic-desc">21st = Tue → Jul 21 (Check 2)</span><span class="ic-amt">$3,467.04</span></div>
+  <div class="ic-row"><span class="ic-date">Aug 6</span><span class="ic-desc">6th = Thu → Aug 6</span><span class="ic-amt gray">$3,467.04</span></div>
+</div>
+
+<hr class="divider">
+<div class="section-label">⑥ Credit card payment strategy</div>
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <div class="sc-title">The strategy: Modified Avalanche</div>
+    <div class="sc-sub">Highest APR first — but Zephyr is 0% until Jan 7, 2027, so it's minimum‑only even though it's not the smallest balance. Everything else follows strict APR order.</div>
+    <div style="margin-top:10px">
+      <div class="option-row"><span class="option-label" style="color:#C0392B">Apex first</span><span class="option-desc">28.99% APR — highest. 87% util, $126/mo interest. Biggest score + interest lever.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#D68910">Cobalt second</span><span class="option-desc">27.24% — near‑identical. Cascade target after Apex clears.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#888">Meridian third</span><span class="option-desc">8.99% — $14/mo. Keep autopay, otherwise ignore.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#6C3483">Zephyr last</span><span class="option-desc">0% until Jan 2027 — cure over‑limit, then min‑only. Flip and crush Jan 1.</span></div>
+    </div>
+  </div>
+  <div class="strategy-card">
+    <div class="sc-title">Payoff timeline — 3 scenarios</div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px">A: Minimums only ($363/mo)</div>
+      <div class="timeline-row"><div class="tl-dot p1c"></div><div class="tl-body"><div class="tl-name">All four cards</div><div class="tl-detail">Subs keep piling on</div></div><div class="tl-date red">never</div></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px">B: This plan (~$3,000/mo) ✓ rec</div>
+      <div class="timeline-row"><div class="tl-dot p1c"></div><div class="tl-body"><div class="tl-name">Apex</div><div class="tl-detail">$5,203 → ~$2,203 Jul</div><div class="progress-track"><div class="progress-fill" style="width:55%;background:#C0392B"></div></div></div><div class="tl-date red">~Sep</div></div>
+      <div class="timeline-row"><div class="tl-dot p2c"></div><div class="tl-body"><div class="tl-name">Cobalt</div><div class="tl-detail">Cascade after Apex</div><div class="progress-track"><div class="progress-fill" style="width:45%;background:#D68910"></div></div></div><div class="tl-date amber">~Nov</div></div>
+      <div style="font-size:11px;color:#27AE60;margin-top:4px">Debt‑free ~Jan 2027 · right as the 0% promo expires.</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px">C: Stretch (~$3,800/mo — caps + side income)</div>
+      <div class="timeline-row"><div class="tl-dot p1c"></div><div class="tl-body"><div class="tl-name">Apex</div><div class="tl-detail">Cleared next month</div><div class="progress-track"><div class="progress-fill" style="width:70%;background:#C0392B"></div></div></div><div class="tl-date red">~Aug</div></div>
+      <div style="font-size:11px;color:#27AE60;margin-top:4px">Debt‑free ~Dec 2026 · thinner buffer + side income to debt.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Fast-tracking options</div>
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <div class="sc-title">🚀 Accelerators you control</div>
+    <div style="margin-top:6px">
+      <div class="option-row"><span class="option-label">Side income</span><span class="option-desc">Route 100% to Priority 1. One good weekend ≈ an extra check.</span></div>
+      <div class="option-row"><span class="option-label">Cut a premium sub</span><span class="option-desc">Trimming one $250/mo membership ≈ 5 months off the timeline.</span></div>
+      <div class="option-row"><span class="option-label">Eating out cap</span><span class="option-desc">3mo avg ~$870 → $400 cap frees ~$470/mo.</span></div>
+      <div class="option-row"><span class="option-label">Ride share cap</span><span class="option-desc">~$430 → $150 = $280/mo freed.</span></div>
+    </div>
+  </div>
+  <div class="strategy-card">
+    <div class="sc-title">📊 Credit score impact timeline</div>
+    <div class="sc-sub">All cards 85%+ utilized — the biggest drag. How it moves as balances fall:</div>
+    <div style="margin-top:8px">
+      <div class="option-row"><span class="option-label" style="color:#C0392B">Now</span><span class="option-desc">Overall ~92%, Zephyr over‑limit. Score likely 590–630.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#D68910">End Jul</span><span class="option-desc">Apex → ~37%, Zephyr under limit. Overall ~72%. First lift.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#D68910">~Sep</span><span class="option-desc">Apex cleared. Overall ~50%. 640–670.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#27AE60">~Nov</span><span class="option-desc">Cobalt cleared. Overall ~30%. 680–710.</span></div>
+      <div class="option-row"><span class="option-label" style="color:#27AE60">~Jan 2027</span><span class="option-desc">Zephyr cleared before 0% expires. Near 0%. 730+.</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div class="section-label">⑦ Budget targets (write-back payload)</div>
+<table class="yt">
+  <thead><tr><th style="width:28%">Category</th><th>3mo avg</th><th>July target</th><th>Type</th><th>Fund from</th><th class="tl" style="width:30%">Note</th></tr></thead>
+  <tbody>
+    <tr class="grp-row"><td colspan="6">Bills</td></tr>
+    <tr><td>🏠 Rent</td><td>$1,850</td><td>$1,850</td><td><span class="pill pill-b">Fixed</span></td><td>Check 1</td><td class="tl">Pay same day.</td></tr>
+    <tr><td>🛜 Internet + Phone</td><td>$130</td><td>$130</td><td><span class="pill pill-b">AutoPay</span></td><td>Check 1</td><td class="tl">Auto day 13.</td></tr>
+    <tr><td>⚡️ Electric</td><td>$85</td><td>$80</td><td><span class="pill pill-a">Variable</span></td><td>Check 2</td><td class="tl">Average‑monthly target.</td></tr>
+    <tr><td>🎓 Student loan</td><td>$164.43</td><td>$164.43</td><td><span class="pill pill-b">AutoPay</span></td><td>Check 1</td><td class="tl">Confirm it fired.</td></tr>
+    <tr class="grp-row"><td colspan="6">Food & transport</td></tr>
+    <tr><td>🥦 Groceries</td><td>$300</td><td>$300</td><td><span class="pill pill-g">Target</span></td><td>Both</td><td class="tl">Split across checks.</td></tr>
+    <tr><td>🍽️ Eating Out</td><td>$870</td><td>$400</td><td><span class="pill pill-r">Hard cap</span></td><td>Both</td><td class="tl">#1 leak — hits $0, stop.</td></tr>
+    <tr><td>🚖 Ride Shares</td><td>$430</td><td>$150</td><td><span class="pill pill-r">Hard cap</span></td><td>Both</td><td class="tl">Check before every ride.</td></tr>
+    <tr class="grp-row"><td colspan="6">Savings + debt</td></tr>
+    <tr><td>🛡️ Emergency Buffer</td><td>new</td><td>$100</td><td><span class="pill pill-g">Savings</span></td><td>Check 1</td><td class="tl">Rebuild to $1,000.</td></tr>
+    <tr><td>🏠 Goal Fund</td><td>new</td><td>$150</td><td><span class="pill pill-g">Savings</span></td><td>Check 1</td><td class="tl">Balance target $1,500.</td></tr>
+    <tr><td>💳 Apex — Check 1</td><td>—</td><td>$1,000</td><td><span class="pill pill-r">Priority 1</span></td><td>Check 1</td><td class="tl">$5,203 → ~$4,203.</td></tr>
+    <tr><td>💳 Apex — Check 2</td><td>—</td><td>$2,000</td><td><span class="pill pill-r">Priority 1</span></td><td>Check 2</td><td class="tl">~$4,203 → ~$2,203.</td></tr>
+    <tr class="total-row"><td>Total assigned</td><td></td><td style="color:#27AE60">$6,934</td><td></td><td></td><td class="tl">Ready to Assign = $0.</td></tr>
+  </tbody>
+</table>
+
+<hr class="divider">
+<div class="section-label">⑧ Action items</div>
+<div style="font-size:10px;font-weight:700;color:#C0392B;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">🔴 Today — Jul 1</div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-urg">Today</span> Cure Zephyr 0% over‑limit — pay ~$125</div><div class="ad">$40 min + ~$85 to drop under $2,300. Due Jul 4. A miss can trip the penalty APR.</div></div></div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-urg">Today</span> Hold rent from current $2,413 — don't spend into it</div><div class="ad">Rent $1,850 due ~Jul 1–3.</div></div></div>
+<div style="font-size:10px;font-weight:700;color:#D68910;letter-spacing:0.08em;text-transform:uppercase;margin:1rem 0 6px">🟠 Jul 3 — Check 1</div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-man">Jul 3</span> Enter paycheck, assign every category to $0</div><div class="ad">Ready to Assign = $0.</div></div></div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-debt">Jul 3</span> Send $1,000 to Apex + $250 to savings</div><div class="ad">Apex $5,203 → ~$4,203.</div></div></div>
+<div style="font-size:10px;font-weight:700;color:#D68910;letter-spacing:0.08em;text-transform:uppercase;margin:1rem 0 6px">🟡 Jul 21 — Check 2</div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-debt">Jul 21</span> Send $2,000 to Apex</div><div class="ad">→ ~$2,203. Utilization 87% → ~37%.</div></div></div>
+<div style="font-size:10px;font-weight:700;color:#27AE60;letter-spacing:0.08em;text-transform:uppercase;margin:1rem 0 6px">🟢 Month-end — Jul 31</div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-auto">Jul 31</span> Reconcile every card to its STATEMENT balance + keep $600 buffer</div><div class="ad">Reconcile to statements, not current balances.</div></div></div>
+<div class="action"><div class="chk"></div><div class="ab"><div class="at"><span class="badge b-auto">Aug 1</span> Regenerate this dashboard + log the scorecard</div><div class="ad">Pull fresh balances, fill "actual," set August targets.</div></div></div>
+
+<hr class="divider">
+<div class="section-label">⑨ Payday cadence — the monthly rhythm</div>
+<div class="rhythm">
+  <div class="rhythm-card"><div class="rc-freq" style="color:#27AE60">2× / month · payday</div><div class="rc-title">The 20-minute payday routine</div><div class="rc-body">1) Enter the inflow. 2) Assign top‑down to $0. 3) Pay rent + due mins. 4) Send the extra to Priority 1. 5) Transfer savings.</div></div>
+  <div class="rhythm-card"><div class="rc-freq" style="color:#D68910">weekly · every Monday</div><div class="rc-title">5-minute cap check</div><div class="rc-body">Read Eating Out + Ride Shares remaining out loud. Near $0 → done spending there until next check.</div></div>
+  <div class="rhythm-card"><div class="rc-freq" style="color:#C0392B">mid-month · the 13th</div><div class="rc-title">Due-date sweep</div><div class="rc-body">Confirm Priority‑1 min posted. Glance at each due date. Nothing slips.</div></div>
+  <div class="rhythm-card"><div class="rc-freq" style="color:#6C3483">month-end + start</div><div class="rc-title">Close &amp; regenerate</div><div class="rc-body">Reconcile to statements, log the scorecard, regenerate the dashboard. Never rebuild from scratch.</div></div>
+</div>
+<div class="section-label" style="margin-top:1.25rem">July rhythm at a glance</div>
+<div class="cad-strip">
+  <div class="cad-day pay"><div class="cd-d">Fri Jul 3</div><div class="cd-t">💵 Check 1 · $1,000→Apex</div></div>
+  <div class="cad-day due"><div class="cd-d">Sun Jul 6</div><div class="cd-t">Cobalt min due · Zephyr cured</div></div>
+  <div class="cad-day wk"><div class="cd-d">Mondays</div><div class="cd-t">🟠 weekly cap check</div></div>
+  <div class="cad-day due"><div class="cd-d">Mon Jul 13</div><div class="cd-t">Apex min · due‑date sweep</div></div>
+  <div class="cad-day pay"><div class="cd-d">Tue Jul 21</div><div class="cd-t">💵 Check 2 · $2,000→Apex</div></div>
+  <div class="cad-day due"><div class="cd-d">Mon Jul 27</div><div class="cd-t">Meridian min due</div></div>
+  <div class="cad-day close"><div class="cd-d">Fri Jul 31</div><div class="cd-t">🟣 reconcile + scorecard</div></div>
+  <div class="cad-day close"><div class="cd-d">Sat Aug 1</div><div class="cd-t">🟣 regenerate</div></div>
+</div>
+
+<hr class="divider">
+<div class="section-label">⑩ Accountability scorecard</div>
+<table class="yt">
+  <thead><tr><th style="width:30%">Metric</th><th>June</th><th>July now</th><th>July target</th><th>Result</th><th class="tl" style="width:26%">Owner note</th></tr></thead>
+  <tbody>
+    <tr><td>Total CC debt</td><td>$11,730</td><td>$12,549 <span class="d2 bad">▲</span></td><td style="color:#27AE60">~$9,549</td><td><span class="pill pill-a">Tracking</span></td><td class="tl">First decline if hit. Fill actual Aug 1.</td></tr>
+    <tr><td>Apex balance</td><td>$4,410</td><td>$5,203 <span class="d2 bad">▲</span></td><td style="color:#27AE60">~$2,203</td><td><span class="pill pill-a">Tracking</span></td><td class="tl">−$3,000 the month's mission.</td></tr>
+    <tr><td>Overall utilization</td><td>~86%</td><td>92% <span class="d2 bad">▲</span></td><td style="color:#27AE60">~72%</td><td><span class="pill pill-a">Tracking</span></td><td class="tl">Biggest score lever.</td></tr>
+    <tr><td>Eating Out (cap $400)</td><td>$780 actual</td><td>—</td><td>≤ $400</td><td><span class="pill pill-r">At risk</span></td><td class="tl">Make‑or‑break line.</td></tr>
+    <tr><td>Savings balance</td><td>$300</td><td>$0 <span class="d2 bad">▼</span></td><td style="color:#27AE60">$250</td><td><span class="pill pill-a">Tracking</span></td><td class="tl">Rebuild the cushion.</td></tr>
+    <tr class="total-row"><td>Plan executed last month?</td><td colspan="5" style="color:#C0392B">NO — Apex rose $793 vs target −$3,000. Root cause: caps blown at point of spend. Cadence (§⑨) + tracker (§⑪) exist to close that gap.</td></tr>
+  </tbody>
+</table>
+<div class="commit"><b>This month's commitment:</b> hold Eating Out ≤ $400 and Ride Shares ≤ $150 every week, and send exactly $3,000 to Apex across the two checks. If both caps hold, debt drops for the first time in months.</div>
+
+<hr class="divider">
+<div class="section-label">⑪ Active tracking — confirm & watch</div>
+<div style="font-size:11px;color:#888;margin-bottom:8px">Tap the circle to mark confirmed. Everything here needs an eye on it until it's <span class="st st-done">Done</span>.</div>
+<div style="font-size:10px;font-weight:700;color:#C0392B;letter-spacing:0.08em;text-transform:uppercase;margin:0.5rem 0 6px">Confirm this week</div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Zephyr 0% under $2,300</div><div class="track-detail">After the $125 cure — verify balance shows under limit.</div></div><div class="track-status"><span class="st st-confirm">Confirm</span></div></div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Autopays fired: student loan, Apex min, internet</div><div class="track-detail">Manual‑pay any that didn't — Apex especially.</div></div><div class="track-status"><span class="st st-confirm">Confirm</span></div></div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Move premium subscription off cards → debit</div><div class="track-detail">Stops inflating card balances each cycle.</div></div><div class="track-status"><span class="st st-confirm">Confirm</span></div></div>
+<div style="font-size:10px;font-weight:700;color:#D68910;letter-spacing:0.08em;text-transform:uppercase;margin:1rem 0 6px">Watch / in-progress</div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Disputed charge / chargeback</div><div class="track-detail">Follow up on status; keep the case number with the file.</div></div><div class="track-status"><span class="st st-watch">Watch</span></div></div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Side‑income pipeline</div><div class="track-detail">Log each booking → route 100% to Priority 1.</div></div><div class="track-status"><span class="st st-watch">Watch</span></div></div>
+<div style="font-size:10px;font-weight:700;color:#6C3483;letter-spacing:0.08em;text-transform:uppercase;margin:1rem 0 6px">Long-horizon deadline</div>
+<div class="track-row"><div class="chk"></div><div class="track-body"><div class="track-title">Zephyr 0% expires Jan 7, 2027</div><div class="track-detail">Minimum‑only until Apex + Cobalt clear, then crush it before the rate jumps.</div></div><div class="track-status"><span class="st st-sched">Scheduled</span></div></div>
+
+<hr class="divider">
+<div style="background:#f6f5f1;border:0.5px solid #e3e1d9;border-radius:10px;padding:0.9rem 1.1rem;font-size:11px;color:#666;line-height:1.65">
+  <div style="font-weight:700;color:#444;margin-bottom:4px">Disclaimers &amp; how to read this</div>
+  <b>Snapshot, not live.</b> This is a point‑in‑time view generated from your sources <b>as of the timestamp in the header</b>. Regenerate it on a cadence (each payday / month‑end) or ad‑hoc whenever you want a fresh status — it does not update itself.<br>
+  <b>Balances lag reality.</b> Figures are <b>as‑reported</b> by each source and trail real life by hours‑to‑days. <b>Pending / uncleared</b> transactions may not be reflected — see the ⏳ callout. "Projected" columns fold pending in; "reported" columns don't. Always confirm the live balance in your bank/card app before making a payment.<br>
+  <b>You retain pending items.</b> Anything you've spent but that hasn't hit your budget app or a statement yet should be logged as pending so it isn't lost between refreshes and isn't double‑counted when it posts.<br>
+  <b>Not financial advice.</b> This is a planning tool that shows the mechanics and the math so <b>you</b> decide. It is not investment, tax, or credit advice. Verify every number against your source of record before acting.<br>
+  <b>Mock data.</b> Persona and figures here are invented for demonstration.
+</div>
+
+<script>
+document.querySelectorAll(".chk").forEach(function(c){c.addEventListener("click",function(){this.classList.toggle("done");var at=this.parentElement.querySelector(".at");if(at)at.classList.toggle("x");});});
+</script>
+</body></html>

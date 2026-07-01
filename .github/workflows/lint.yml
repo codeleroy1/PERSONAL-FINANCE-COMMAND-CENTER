@@ -1,0 +1,16 @@
+name: lint
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile scripts (syntax check)
+        run: python -m compileall scripts/
+      - name: Smoke test utilities on mock data
+        run: |
+          python scripts/normalize_csv.py examples/mock_transactions.csv --vendor copilot >/dev/null
+          echo "utilities OK"

@@ -1,0 +1,30 @@
+# ── Never commit real financial data ──────────────────────────────
+data/
+statements/
+screenshots/
+*.csv
+!examples/*.csv
+*.pdf
+!docs/**/*.pdf
+rendered/
+*_dashboard.html
+!examples/sample_dashboard.html
+!templates/dashboard_template.html
+
+# secrets / config
+.env
+.env.*
+*.key
+config.local.*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
